@@ -42,7 +42,7 @@ jobs:
             provider/go.sum
             sdk/go.sum
             examples/go.sum
-      - uses: pulumi/actions@v6
+      - uses: pulumi/actions@v7
         if: env.NODERINGS_TOKEN != ''
         with:
           pulumi-version-file: .pulumi-version

@@ -40,7 +40,7 @@ jobs:
             provider/go.sum
             sdk/go.sum
             examples/go.sum
-      - uses: pulumi/actions@v6
+      - uses: pulumi/actions@v7
         with:
           pulumi-version-file: .pulumi-version
       - uses: actions/setup-node@v7
@@ -139,7 +139,7 @@ jobs:
           cache-dependency-path: |
             provider/go.sum
             examples/go.sum
-      - uses: pulumi/actions@v6
+      - uses: pulumi/actions@v7
         with:
           pulumi-version-file: .pulumi-version
       - uses: actions/setup-node@v7
