@@ -3,8 +3,8 @@ module github.com/noderings/pulumi-noderings/provider
 go 1.26.10
 
 require (
-	github.com/noderings/terraform-provider-noderings v0.1.1-0.20261124132543-796d20950b1e
-	github.com/pulumi/pulumi-terraform-bridge/v3 v3.143.0
+	github.com/noderings/terraform-provider-noderings v0.2.0
+	github.com/pulumi/pulumi-terraform-bridge/v3 v3.144.0
 	github.com/stretchr/testify v1.12.1
 )
 
@@ -165,13 +165,13 @@ require (
 	github.com/posener/complete v1.2.3 // indirect
 	github.com/pulumi/appdash v0.0.0-20231130102222-75f619a67231 // indirect
 	github.com/pulumi/inflector v0.2.1 // indirect
-	github.com/pulumi/pulumi-cloud-sdk/go v1.20261123.0 // indirect
-	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.120.1 // indirect
-	github.com/pulumi/pulumi-hcl v0.20.0 // indirect
-	github.com/pulumi/pulumi-java v1.39.0 // indirect
-	github.com/pulumi/pulumi-yaml v1.38.16 // indirect
-	github.com/pulumi/pulumi/pkg/v3 v3.274.0 // indirect
-	github.com/pulumi/pulumi/sdk/v3 v3.274.0 // indirect
+	github.com/pulumi/pulumi-cloud-sdk/go v1.20261125.0 // indirect
+	github.com/pulumi/pulumi-dotnet/pulumi-language-dotnet/v3 v3.121.0 // indirect
+	github.com/pulumi/pulumi-hcl v0.20.4 // indirect
+	github.com/pulumi/pulumi-java v1.40.4 // indirect
+	github.com/pulumi/pulumi-yaml v1.39.2 // indirect
+	github.com/pulumi/pulumi/pkg/v3 v3.278.0 // indirect
+	github.com/pulumi/pulumi/sdk/v3 v3.278.0 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
 	github.com/russross/blackfriday/v2 v2.1.0 // indirect
@@ -223,7 +223,6 @@ require (
 	go.uber.org/multierr v1.11.0 // indirect
 	go.yaml.in/yaml/v3 v3.0.5 // indirect
 	golang.org/x/crypto v0.59.0 // indirect
-	golang.org/x/crypto/openpgp v0.1.0-deprecated // indirect
 	golang.org/x/exp v0.0.0-20261014143641-f0251eb4aa3e // indirect
 	golang.org/x/mod v0.42.0 // indirect
 	golang.org/x/net v0.62.0 // indirect
