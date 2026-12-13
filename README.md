@@ -132,6 +132,12 @@ Report bugs and request features in [GitHub issues](https://github.com/noderings
 
 The [Go SDK](https://github.com/noderings/noderings-go) is the official Go client for the NodeRings API.
 
+## Links
+
+- Website: [noderings.com](https://noderings.com)
+- Docs: [docs.noderings.com](https://docs.noderings.com)
+- Guide: [noderings.com/blog/pulumi-vps](https://noderings.com/blog/pulumi-vps)
+
 ## License
 
 Apache License 2.0. See [LICENSE](LICENSE) and [COPYRIGHT](COPYRIGHT).
