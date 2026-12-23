@@ -6,6 +6,9 @@
 #   make build_sdks       build every SDK for publishing (needs Node, Python, .NET)
 #   make install_plugin   install the provider binary into the local Pulumi plugin cache
 #   make test_provider    unit tests, no account needed
+#   make check            lint, go.mod tidy check and unit tests: run before pushing
+#   make lint             golangci-lint (pinned) and go vet
+#   make fmt              fix formatting of the provider code
 #   make test             example programs against the live API (needs NODERINGS_TOKEN)
 #
 # VERSION defaults to the latest v* tag; set it when building a release.
@@ -28,9 +31,13 @@ LDFLAGS      := -X $(PROJECT)/provider/pkg/version.Version=$(VERSION)
 # Keep test runs fast; long-running steps set their own timeouts.
 TESTPARALLELISM ?= 4
 
+# golangci-lint version; CI installs the same one in .github/workflows/ci.yml.
+GOLANGCI_LINT_VERSION ?= 2.16.0
+
 .PHONY: all build tfgen schema provider generate_sdks build_sdks \
 	build_nodejs build_python build_go build_dotnet \
-	install_plugin install_nodejs_sdk test test_provider lint tidy clean help
+	install_plugin install_nodejs_sdk test test_provider lint tidy clean help \
+	check fmt tidy-check hooks golangci-version
 
 all: build
 
@@ -113,9 +120,31 @@ test_provider:
 test: provider build_python install_nodejs_sdk
 	cd examples && go test -v -count=1 -tags=all -timeout 2h -parallel $(TESTPARALLELISM) ./...
 
-lint:
+# Full local gate for the hand-written provider code. The schema and SDK drift
+# check needs the Pulumi CLI and every SDK toolchain, so it stays in CI.
+check: lint tidy-check test_provider
+
+# golangci-lint covers the provider module; sdk/ is generated and examples/ only get go vet.
+# The provider embeds schema-embed.json, which is built from the committed schema.
+lint: golangci-version $(SCHEMA_DIR)/schema-embed.json
+	cd provider && golangci-lint run --config ../.golangci.yml
 	cd provider && go vet ./...
 	cd examples && go vet -tags=all ./...
+
+# Rewrites the provider code with gofmt and gci.
+fmt: golangci-version
+	cd provider && golangci-lint fmt --config ../.golangci.yml
+
+tidy-check:
+	cd provider && go mod tidy -diff
+
+# Run once per clone: lint before every push.
+hooks:
+	git config core.hooksPath .githooks
+
+golangci-version:
+	@v=$$(golangci-lint version --short 2>/dev/null) || { echo "golangci-lint is not installed; install v$(GOLANGCI_LINT_VERSION): https://golangci-lint.run/docs/welcome/install/"; exit 1; }; \
+	[ "$$v" = "$(GOLANGCI_LINT_VERSION)" ] || { echo "golangci-lint v$(GOLANGCI_LINT_VERSION) is required (the version CI runs), found v$$v"; exit 1; }
 
 tidy:
 	cd provider && go mod tidy

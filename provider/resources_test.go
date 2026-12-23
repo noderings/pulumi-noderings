@@ -20,9 +20,10 @@ import (
 	"strings"
 	"testing"
 
-	shim "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+
+	shim "github.com/pulumi/pulumi-terraform-bridge/v3/pkg/tfshim"
 
 	"github.com/noderings/pulumi-noderings/provider/pkg/version"
 )

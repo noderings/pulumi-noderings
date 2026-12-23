@@ -1,13 +1,27 @@
 version: "2"
 linters:
   enable:
+    - bodyclose
+    - copyloopvar
+    - durationcheck
+    - errorlint
     - goconst
+    - gocritic
     - gosec
     - lll
     - misspell
     - nakedret
+    - nilerr
+    - noctx
+    - nolintlint
     - revive
     - unconvert
+    - usestdlibvars
+  settings:
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+      allow-unused: false
   exclusions:
     generated: lax
     presets:
@@ -23,10 +37,17 @@ linters:
       - builtin$
       - examples$
     rules:
+      # Provider metadata repeats the brand name as separate literal fields
+      # (Name, Publisher, GitHubOrg...); constants would only hide them.
+      - path: resources\.go
+        linters: [goconst]
       - linters:
           - revive
         path: pkg/
         text: "var-naming" # https://github.com/pulumi/ci-mgmt/issues/2100
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
 formatters:
   enable:
     - gci

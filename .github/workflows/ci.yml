@@ -69,7 +69,13 @@ jobs:
 
       - run: make provider
       - run: make test_provider
+      - name: Install golangci-lint
+        uses: golangci/golangci-lint-action@v9
+        with:
+          version: v2.16.0
+          install-only: true
       - run: make lint
+      - run: make tidy-check
       - run: make build_sdks
 
       - uses: actions/upload-artifact@v7
